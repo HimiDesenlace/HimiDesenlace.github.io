@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia do Higor para Warhammer 40k 2nd Ed</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Roboto+Condensed:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+        .grimdark-border {
+            border: 4px solid #4a4a4a;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+        }
+        .header-font { font-family: 'Bebas Neue', cursive; letter-spacing: 1px; }
+        .gothic-title { font-family: 'Cinzel', serif; }
+        .step-card {
+            background: #2a2a2a;
+            border-left: 5px solid #8b0000;
+            transition: transform 0.2s;
+        }
+        .step-card:hover { transform: scale(1.02); }
+        .dice-icon { color: #ffcc00; }
+        .phase-badge {
+            background: #8b0000;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto grimdark-border bg-[#222] p-6 rounded-lg shadow-2xl">
+        
+        <!-- Header -->
+        <header class="text-center border-b-2 border-[#444] pb-6 mb-8">
+            <h1 class="gothic-title text-4xl md:text-5xl text-red-600 mb-2">WARHAMMER 40,000</h1>
+            <p class="header-font text-xl text-gray-400">GUIA DE BATALHA RÁPIDO - 2ª EDIÇÃO</p>
+        </header>
+
+        <!-- Turn Sequence -->
+        <section class="mb-10">
+            <h2 class="header-font text-3xl text-yellow-500 mb-4 border-b border-yellow-500/30">O FLUXO DO TURNO</h2>
+            
+            <div class="space-y-4">
+                <!-- Fase 1 -->
+                <div class="step-card p-4 rounded shadow-lg">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="phase-badge">Fase I</span>
+                        <h3 class="header-font text-2xl text-white">MOVIMENTO</h3>
+                    </div>
+                    <ul class="list-disc list-inside text-gray-300 space-y-1">
+                        <li><strong>Declarar Cargas:</strong> Indique quem vai entrar em combate corpo a corpo.</li>
+                        <li><strong>Movimentos Compulsórios:</strong> Mova tropas em pânico ou sob efeitos especiais.</li>
+                        <li><strong>Mover:</strong> Use o atributo <span class="text-white">M</span>. (Normal, Correr x2 ou Cargar x2).</li>
+                        <li><strong>Vigilância (Overwatch):</strong> Se não mover, pode sacrificar o turno para atirar no turno do inimigo.</li>
+                    </ul>
+                </div>
+
+                <!-- Fase 2 -->
+                <div class="step-card p-4 rounded shadow-lg" style="border-left-color: #005588;">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="phase-badge" style="background: #005588;">Fase II</span>
+                        <h3 class="header-font text-2xl text-white">TIRO</h3>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4 text-sm">
+                        <div class="bg-black/20 p-2 rounded">
+                            <p class="font-bold text-yellow-500">1. ACERTAR (To Hit)</p>
+                            <p>Use o <span class="text-white">BS</span>. Modificadores comuns:</p>
+                            <p>- Cobertura Leve: -1 | Pesada: -2</p>
+                            <p>- Moveu: -1 | Alvo Pequeno: -1</p>
+                        </div>
+                        <div class="bg-black/20 p-2 rounded">
+                            <p class="font-bold text-yellow-500">2. FERIR (To Wound)</p>
+                            <p>Compare <span class="text-white">Força (S)</span> vs <span class="text-white">Resistência (T)</span>.</p>
+                            <p>S=T (4+) | S>T (3+) | S<T (5+)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fase 3 -->
+                <div class="step-card p-4 rounded shadow-lg" style="border-left-color: #cc7700;">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="phase-badge" style="background: #cc7700;">Fase III</span>
+                        <h3 class="header-font text-2xl text-white">CORPO A CORPO</h3>
+                    </div>
+                    <div class="bg-black/30 p-3 rounded border border-orange-900/50">
+                        <p class="mb-2 italic text-gray-400">O duelo de habilidades!</p>
+                        <ol class="list-decimal list-inside space-y-1">
+                            <li>Role 1 dado por <span class="text-white">Ataque (A)</span>.</li>
+                            <li>Pegue o maior dado e some seu <span class="text-white">WS</span>.</li>
+                            <li>Adicione bônus (+1 Carga, +1 Arma Adicional).</li>
+                            <li>Quem tiver o maior total vence. A diferença são os acertos no inimigo!</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Tables -->
+        <section class="grid md:grid-cols-2 gap-6">
+            <div class="border border-gray-700 p-4 rounded bg-black/10">
+                <h4 class="header-font text-xl text-red-500 mb-2 text-center">PANICO E MORAL</h4>
+                <p class="text-xs text-gray-400 mb-2">Quando testar Liderança (Ld):</p>
+                <ul class="text-sm space-y-1">
+                    <li>⚠️ Perder 25% da unidade em um turno.</li>
+                    <li>⚠️ Sofrer carga por trás ou pelo flanco.</li>
+                    <li>⚠️ Testemunhar um monstro aterrorizante.</li>
+                    <li class="mt-2 text-yellow-600 font-bold">Falhou? Vire a miniatura: Ela foge 2D6" agora!</li>
+                </ul>
+            </div>
+            <div class="border border-gray-700 p-4 rounded bg-black/10">
+                <h4 class="header-font text-xl text-blue-500 mb-2 text-center">O CÁLCULO DO SAVE</h4>
+                <p class="text-xs text-gray-400 mb-2">Armadura vs Penetração:</p>
+                <div class="flex justify-around items-center h-full">
+                    <div class="text-center">
+                        <p class="text-2xl font-bold">3+</p>
+                        <p class="text-[10px]">SAVE BASE</p>
+                    </div>
+                    <div class="text-2xl">-</div>
+                    <div class="text-center">
+                        <p class="text-2xl font-bold text-red-500">2</p>
+                        <p class="text-[10px]">MODIF. ARMA</p>
+                    </div>
+                    <div class="text-2xl">=</div>
+                    <div class="text-center">
+                        <p class="text-2xl font-bold text-green-500">5+</p>
+                        <p class="text-[10px]">SAVE FINAL</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer Footer -->
+        <footer class="mt-8 pt-4 border-t border-[#444] text-center text-[10px] text-gray-600 uppercase tracking-widest">
+            "Somente em Dever a Vitória é Alcançada" • Evento de Batalha 40k 2nd Ed
+        </footer>
+
+    </div>
+
+    <!-- Print Tip -->
+    <div class="text-center mt-4 text-gray-500 text-sm no-print">
+        Dica: Qualquer duvida consulte o lider da mesa
+    </div>
+
+</body>
+</html>

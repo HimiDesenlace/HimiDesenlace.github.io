@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codex Digital: Facções 500pts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        body {
+            background-color: #050505;
+            color: #e5e5e5;
+            font-family: 'Roboto Condensed', sans-serif;
+            overflow-x: hidden;
+            /* Fundo com textura sutil */
+            background-image: 
+                linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.8)),
+                url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+        }
+        
+        /* Efeito CRT / Auspex Scanline */
+        .scanlines {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.3;
+        }
+
+        .font-gothic { font-family: 'Cinzel', serif; }
+        
+        /* Background Themes per Faction with smooth transition */
+        .bg-sm { background: radial-gradient(circle at top, #0f172a 0%, #000 80%); }
+        .bg-csm { background: radial-gradient(circle at top, #450a0a 0%, #000 80%); }
+        .bg-nec { background: radial-gradient(circle at top, #064e3b 0%, #000 80%); }
+        .bg-tyr { background: radial-gradient(circle at top, #3b0764 0%, #000 80%); }
+
+        /* Card Styles */
+        .unit-card {
+            background: rgba(15, 15, 15, 0.95);
+            border: 1px solid #333;
+            border-radius: 4px; /* Cantos menos arredondados para look industrial */
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+        }
+        .unit-card::before { /* Borda decorativa tech */
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, currentColor, transparent);
+            opacity: 0.5;
+        }
+        .unit-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 0 15px rgba(var(--faction-color), 0.3);
+            border-color: rgba(255,255,255,0.2);
+        }
+        
+        /* Stats Grid */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1px;
+            text-align: center;
+            background: #222;
+            padding: 1px;
+            border: 1px solid #444;
+            margin-bottom: 10px;
+        }
+        .stat-item { 
+            padding: 4px 2px; 
+            background: #111;
+        }
+        .stat-label { font-size: 0.55rem; color: #6b7280; text-transform: uppercase; letter-spacing: 1px; }
+        .stat-val { font-size: 0.9rem; font-weight: bold; color: #fff; text-shadow: 0 0 2px currentColor; }
+
+        /* Animations */
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-enter { animation: fadeInScale 0.4s ease-out forwards; opacity: 0; }
+        
+        /* Navigation Buttons */
+        .nav-btn {
+            opacity: 0.5;
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+            transform: scale(0.9);
+        }
+        .nav-btn:hover { opacity: 0.8; transform: scale(1); }
+        .nav-btn.active {
+            opacity: 1;
+            transform: scale(1.1);
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+        .nav-btn.active.sm { border-color: #3b82f6; color: #60a5fa; text-shadow: 0 0 15px #2563eb; }
+        .nav-btn.active.csm { border-color: #ef4444; color: #f87171; text-shadow: 0 0 15px #dc2626; }
+        .nav-btn.active.nec { border-color: #22c55e; color: #4ade80; text-shadow: 0 0 15px #16a34a; }
+        .nav-btn.active.tyr { border-color: #a855f7; color: #c084fc; text-shadow: 0 0 15px #9333ea; }
+
+        /* Image styling */
+        .unit-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 1px solid #333;
+            mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+        }
+
+        /* Footer Legend */
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.7rem;
+            color: #9ca3af;
+            background: rgba(0,0,0,0.3);
+            padding: 2px 6px;
+            border-radius: 3px;
+            border: 1px solid #333;
+        }
+        .legend-key { color: #d1d5db; font-weight: bold; }
+    </style>
+</head>
+<body id="app-body" class="bg-sm transition-colors duration-700 min-h-screen flex flex-col">
+
+    <div class="scanlines"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-40 bg-black/80 border-b border-gray-800 backdrop-blur-md shadow-2xl">
+        <div class="max-w-7xl mx-auto flex justify-around md:justify-center md:gap-12 p-3">
+            <button onclick="switchFaction('sm')" class="nav-btn active sm flex flex-col items-center gap-1 group">
+                <i class="fa-solid fa-shield-halved text-2xl mb-1 group-hover:animate-pulse"></i>
+                <span class="text-[9px] font-bold tracking-[0.2em]">IMPERIUM</span>
+            </button>
+            <button onclick="switchFaction('csm')" class="nav-btn csm flex flex-col items-center gap-1 group">
+                <i class="fa-solid fa-skull text-2xl mb-1 group-hover:animate-pulse"></i>
+                <span class="text-[9px] font-bold tracking-[0.2em]">CHAOS</span>
+            </button>
+            <button onclick="switchFaction('nec')" class="nav-btn nec flex flex-col items-center gap-1 group">
+                <i class="fa-solid fa-robot text-2xl mb-1 group-hover:animate-pulse"></i>
+                <span class="text-[9px] font-bold tracking-[0.2em]">NECRONS</span>
+            </button>
+            <button onclick="switchFaction('tyr')" class="nav-btn tyr flex flex-col items-center gap-1 group">
+                <i class="fa-solid fa-locust text-2xl mb-1 group-hover:animate-pulse"></i>
+                <span class="text-[9px] font-bold tracking-[0.2em]">TYRANIDS</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl mx-auto p-4 md:p-8 w-full relative z-10">
+        
+        <!-- Header Dinâmico -->
+        <header id="faction-header" class="text-center mb-12 animate-enter">
+            <div class="inline-block border-b-2 border-white/20 pb-4 px-10">
+                <h1 id="faction-title" class="font-gothic text-4xl md:text-6xl text-white mb-2 drop-shadow-[0_0_15px_rgba(255,255,255,0.2)] tracking-wider">SPACE MARINES</h1>
+                <p id="faction-desc" class="text-gray-400 uppercase tracking-[0.3em] text-xs md:text-sm font-bold">Força de Patrulha • 500 pts</p>
+            </div>
+        </header>
+
+        <!-- Grid de Unidades -->
+        <div id="units-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Units injected by JS -->
+        </div>
+
+    </main>
+
+    <!-- Footer Legend -->
+    <footer class="relative z-20 bg-black/90 border-t border-gray-800 mt-auto backdrop-blur">
+        <div class="max-w-7xl mx-auto p-4">
+            <div class="flex flex-wrap justify-center gap-3 mb-4">
+                <div class="legend-item"><span class="legend-key">M</span> Movimento</div>
+                <div class="legend-item"><span class="legend-key">WS</span> Habilidade de Arma (Corpo a Corpo)</div>
+                <div class="legend-item"><span class="legend-key">BS</span> Habilidade de Tiro</div>
+                <div class="legend-item"><span class="legend-key">S</span> Força</div>
+                <div class="legend-item"><span class="legend-key">T</span> Resistência</div>
+                <div class="legend-item"><span class="legend-key">W</span> Ferimentos (Vida)</div>
+                <div class="legend-item"><span class="legend-key">I</span> Iniciativa</div>
+                <div class="legend-item"><span class="legend-key">A</span> Ataques</div>
+                <div class="legend-item"><span class="legend-key">Ld</span> Liderança</div>
+                <div class="legend-item"><span class="legend-key">Sv</span> Save de Armadura</div>
+            </div>
+            <p class="text-center text-[10px] text-gray-600 uppercase tracking-widest">
+                Cogitador Tático v3.5 • Aprovado pelo Adeptus Mechanicus
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const factions = {
+            sm: {
+                title: "SPACE MARINES",
+                desc: "Defensores da Humanidade",
+                bgClass: "bg-sm",
+                color: "#3b82f6",
+                units: [
+                    {
+                        name: "Space Marine Captain",
+                        role: "HQ • Líder",
+                        img: "https://placehold.co/600x400/1e3a8a/FFF?text=Captain",
+                        stats: { M:10, WS:7, BS:7, S:4, T:4, W:3, I:7, A:3, Ld:10, Sv:"3+" },
+                        wargear: "Power Sword, Bolt Pistol, Iron Halo (4+ Inv).",
+                        rules: "Personagem Independente, Imune a Pânico."
+                    },
+                    {
+                        name: "Veteran Sergeant",
+                        role: "Elite • Liderança",
+                        img: "https://placehold.co/600x400/172554/FFF?text=Veteran+Sgt",
+                        stats: { M:10, WS:5, BS:5, S:4, T:4, W:1, I:5, A:2, Ld:9, Sv:"3+" },
+                        wargear: "Chainsword, Bolt Pistol, Frag Grenades.",
+                        rules: "Lidera esquadrão, +1 Ataque."
+                    },
+                    {
+                        name: "Terminator Squad",
+                        role: "Elite • Pesada",
+                        img: "https://placehold.co/600x400/1e40af/FFF?text=Terminators",
+                        stats: { M:10, WS:5, BS:5, S:5, T:4, W:1, I:4, A:2, Ld:9, Sv:"3+" },
+                        wargear: "Storm Bolters, Power Fists.",
+                        rules: "Save 3+ em 2D6 (Muito resistente), Deep Strike."
+                    },
+                    {
+                        name: "Tactical Squad",
+                        role: "Troops • Linha",
+                        img: "https://placehold.co/600x400/2563eb/FFF?text=Tactical+Squad",
+                        stats: { M:10, WS:4, BS:4, S:4, T:4, W:1, I:4, A:1, Ld:8, Sv:"3+" },
+                        wargear: "Bolters, Missile Launcher, Flamer.",
+                        rules: "Rapid Fire, Combat Squads."
+                    }
+                ]
+            },
+            csm: {
+                title: "CHAOS LEGIONS",
+                desc: "Servos dos Deuses Escuros",
+                bgClass: "bg-csm",
+                color: "#ef4444",
+                units: [
+                    {
+                        name: "Chaos Lord",
+                        role: "HQ • Senhor da Guerra",
+                        img: "https://placehold.co/600x400/7f1d1d/FFF?text=Chaos+Lord",
+                        stats: { M:10, WS:8, BS:7, S:5, T:5, W:3, I:7, A:4, Ld:10, Sv:"3+" },
+                        wargear: "Daemon Weapon, Plasma Pistol, Chaos Armour.",
+                        rules: "Mark of Chaos, Personagem Independente, Aura de Medo."
+                    },
+                    {
+                        name: "Bloodletters of Khorne",
+                        role: "Daemons • Tropas",
+                        img: "https://placehold.co/600x400/991b1b/FFF?text=Bloodletters",
+                        stats: { M:10, WS:7, BS:7, S:4, T:3, W:1, I:6, A:2, Ld:10, Sv:"-" },
+                        wargear: "Hellblade (Power Sword).",
+                        rules: "Causam Medo, Save Demoníaco (4+ Inv), Imunes a Psicologia."
+                    },
+                    {
+                        name: "Khorne Berzerkers",
+                        role: "Elite • Choque",
+                        img: "https://placehold.co/600x400/b91c1c/FFF?text=Berzerkers",
+                        stats: { M:10, WS:5, BS:4, S:4, T:4, W:1, I:4, A:1, Ld:8, Sv:"3+" },
+                        wargear: "Bolt Pistol, Chainaxe.",
+                        rules: "FRENZY (Obrigado a carregar, A+1, Imune a Pânico)."
+                    },
+                    {
+                        name: "Chaos Space Marines",
+                        role: "Troops • Linha",
+                        img: "https://placehold.co/600x400/dc2626/FFF?text=Chaos+Marines",
+                        stats: { M:10, WS:4, BS:4, S:4, T:4, W:1, I:4, A:1, Ld:8, Sv:"3+" },
+                        wargear: "Bolters, Meltagun.",
+                        rules: "Rapid Fire."
+                    }
+                ]
+            },
+            nec: {
+                title: "NECRON DYNASTY",
+                desc: "Os Imortais de Metal Vivo",
+                bgClass: "bg-nec",
+                color: "#22c55e",
+                units: [
+                    {
+                        name: "Necron Lord",
+                        role: "HQ • Soberano",
+                        img: "https://placehold.co/600x400/064e3b/FFF?text=Necron+Lord",
+                        stats: { M:10, WS:4, BS:4, S:5, T:5, W:3, I:4, A:1, Ld:10, Sv:"2+" },
+                        wargear: "Staff of Light, Resurrection Orb.",
+                        rules: "Permite rerolar 'I'll be back' falhos."
+                    },
+                    {
+                        name: "Necron Warriors",
+                        role: "Troops • Falange",
+                        img: "https://placehold.co/600x400/065f46/FFF?text=Necron+Warriors",
+                        stats: { M:10, WS:4, BS:4, S:4, T:5, W:1, I:2, A:1, Ld:10, Sv:"3+" },
+                        wargear: "Gauss Flayer (Penetra qualquer armadura em 6).",
+                        rules: "I'LL BE BACK (4+ para reviver), Phase Out (Se 75% morrer, exército some)."
+                    },
+                    {
+                        name: "Immortals",
+                        role: "Elite • Veteranos",
+                        img: "https://placehold.co/600x400/10b981/FFF?text=Immortals",
+                        stats: { M:10, WS:4, BS:4, S:5, T:5, W:1, I:2, A:1, Ld:10, Sv:"3+" },
+                        wargear: "Gauss Blaster (S5 AP-2).",
+                        rules: "I'll be back, Resistência aprimorada."
+                    }
+                ]
+            },
+            tyr: {
+                title: "HIVE FLEET",
+                desc: "O Grande Devorador",
+                bgClass: "bg-tyr",
+                color: "#a855f7",
+                units: [
+                    {
+                        name: "Carnifex (Screamer-Killer)",
+                        role: "Heavy • Monstro",
+                        img: "https://placehold.co/600x400/581c87/FFF?text=Carnifex",
+                        stats: { M:15, WS:7, BS:3, S:7, T:8, W:8, I:4, A:4, Ld:10, Sv:"3+" },
+                        wargear: "Scything Talons (x2), Bio-Plasma (Tiro).",
+                        rules: "Causa TERROR, Força Monstruosa, Imune a dor."
+                    },
+                    {
+                        name: "Tyranid Warriors",
+                        role: "Troops • Sinapse",
+                        img: "https://placehold.co/600x400/6b21a8/FFF?text=Tyranid+Warriors",
+                        stats: { M:15, WS:5, BS:4, S:5, T:5, W:2, I:5, A:2, Ld:10, Sv:"5+" },
+                        wargear: "Devourers, Boneswords.",
+                        rules: "SYNAPSE (Controla criaturas menores em 30cm)."
+                    },
+                    {
+                        name: "Genestealers",
+                        role: "Elite • Infiltradores",
+                        img: "https://placehold.co/600x400/7e22ce/FFF?text=Genestealers",
+                        stats: { M:15, WS:6, BS:0, S:4, T:4, W:1, I:6, A:3, Ld:10, Sv:"5+" },
+                        wargear: "Rending Claws (Perfurantes).",
+                        rules: "Infiltração, Ataques Rending (-2 Save)."
+                    },
+                    {
+                        name: "Termagants",
+                        role: "Troops • Enxame",
+                        img: "https://placehold.co/600x400/9333ea/FFF?text=Termagants",
+                        stats: { M:15, WS:3, BS:3, S:3, T:3, W:1, I:4, A:1, Ld:5, Sv:"6+" },
+                        wargear: "Fleshborer.",
+                        rules: "Instinto (Foge sem Sinapse)."
+                    }
+                ]
+            }
+        };
+
+        function switchFaction(key) {
+            const data = factions[key];
+            const body = document.getElementById('app-body');
+            const headerTitle = document.getElementById('faction-title');
+            const headerDesc = document.getElementById('faction-desc');
+            const container = document.getElementById('units-container');
+            const btns = document.querySelectorAll('.nav-btn');
+
+            // Set Faction Theme Color Variable
+            document.documentElement.style.setProperty('--faction-color', hexToRgb(data.color));
+
+            // Update Background
+            body.className = `${data.bgClass} transition-colors duration-700 min-h-screen flex flex-col`;
+
+            // Update Nav Buttons
+            btns.forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.nav-btn.${key}`).classList.add('active');
+
+            // Update Text
+            headerTitle.innerText = data.title;
+            headerTitle.style.color = data.color; // Dynamic Title Color
+            headerDesc.innerText = data.desc;
+
+            // Render Units
+            container.innerHTML = '';
+            
+            data.units.forEach((unit, index) => {
+                const card = document.createElement('div');
+                card.className = `unit-card animate-enter`;
+                card.style.animationDelay = `${index * 100}ms`;
+                
+                // Colorize Stats conditionally
+                const statsHTML = Object.entries(unit.stats).map(([k, v]) => {
+                    let valColor = "text-white";
+                    if(k === 'WS' && v >= 5) valColor = "text-red-400";
+                    if(k === 'BS' && v >= 5) valColor = "text-blue-400";
+                    if(k === 'T' && v >= 5) valColor = "text-green-400";
+                    
+                    return `
+                    <div class="stat-item border-r border-gray-800 last:border-0">
+                        <div class="stat-label">${k}</div>
+                        <div class="stat-val ${valColor}">${v}</div>
+                    </div>`;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="relative">
+                        <img src="${unit.img}" alt="${unit.name}" class="unit-img">
+                        <span class="absolute bottom-0 right-0 bg-black/80 text-white text-[10px] px-2 py-1 font-bold uppercase border-tl rounded-tl border-t border-l border-gray-700">
+                            ${unit.role}
+                        </span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-gothic text-xl text-white mb-3 tracking-wide" style="text-shadow: 0 0 5px ${data.color}">${unit.name}</h3>
+                        
+                        <div class="stat-grid rounded">
+                            ${statsHTML}
+                        </div>
+
+                        <div class="text-xs space-y-2 mt-3 font-mono text-gray-400">
+                            <p><strong class="text-gray-200">⚔️ WARGEAR:</strong> ${unit.wargear}</p>
+                            <p><strong class="text-gray-200">📜 REGRAS:</strong> ${unit.rules}</p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Helper to convert hex to rgb for css var
+        function hexToRgb(hex) {
+            var result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}` : '255, 255, 255';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => switchFaction('sm'));
+    </script>
+</body>
+</html>

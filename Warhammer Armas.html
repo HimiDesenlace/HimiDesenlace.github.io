@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arsenal das Facções (Métrico) - 40k 2nd Ed</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Roboto+Condensed:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0d0d0d;
+            color: #e5e7eb;
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+        .faction-section {
+            border: 1px solid #333;
+            background: rgba(20, 20, 20, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+        .header-font { font-family: 'Bebas Neue', cursive; letter-spacing: 1px; }
+        .gothic-title { font-family: 'Cinzel', serif; }
+        
+        .weapon-table {
+            width: 100%;
+            font-size: 0.75rem;
+            border-collapse: collapse;
+        }
+        .weapon-table th {
+            text-align: left;
+            color: #6b7280;
+            text-transform: uppercase;
+            padding: 8px 4px;
+            border-bottom: 2px solid #374151;
+        }
+        .weapon-table td {
+            padding: 6px 4px;
+            border-bottom: 1px solid #1f2937;
+        }
+        .faction-icon {
+            position: absolute;
+            right: -10px;
+            top: -10px;
+            font-size: 4rem;
+            opacity: 0.05;
+            transform: rotate(15deg);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto">
+        
+        <header class="text-center mb-8">
+            <h1 class="gothic-title text-4xl text-red-700">LOGISTICA MILITARIS</h1>
+            <p class="header-font text-gray-500 uppercase">Arsenal Convertido (CM) • Protocolo de Extermínio</p>
+        </header>
+
+        <div class="grid gap-6">
+
+            <!-- Imperium & Chaos -->
+            <section class="faction-section p-4 border-l-4 border-l-blue-900">
+                <div class="faction-icon">🦅</div>
+                <h2 class="header-font text-2xl text-blue-500 mb-4 flex items-center gap-2">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12,2L4.5,20.29L5.21,21L12,18L18.79,21L19.5,20.29L12,2Z"/></svg>
+                    BOLTER & PLASMA (Astartes / Chaos)
+                </h2>
+                <table class="weapon-table">
+                    <thead>
+                        <tr>
+                            <th>Arma</th><th>Curto (cm)</th><th>Longo (cm)</th><th>S</th><th>AP</th><th>Especial</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Bolter</td><td>0-30 (+1)</td><td>30-60</td><td>4</td><td>-1</td><td>Rapid Fire</td></tr>
+                        <tr><td>Bolt Pistol</td><td>0-25 (+2)</td><td>--</td><td>4</td><td>-1</td><td>CC</td></tr>
+                        <tr><td>Plasma Gun</td><td>0-15 (+1)</td><td>15-60</td><td>7</td><td>-2</td><td>Sust. Fire / Explode</td></tr>
+                        <tr><td>Meltagun</td><td>0-15 (+1)</td><td>15-30</td><td>8</td><td>-4</td><td>2D6+8 Pen < 15cm</td></tr>
+                        <tr class="text-red-400"><td>Heavy Bolter</td><td>0-50</td><td>50-100</td><td>5</td><td>-2</td><td>Sust. Fire (2)</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Tyranids -->
+            <section class="faction-section p-4 border-l-4 border-l-purple-900">
+                <div class="faction-icon">👾</div>
+                <h2 class="header-font text-2xl text-purple-500 mb-4 flex items-center gap-2">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12,2C6.47,2 2,6.47 2,12C2,17.53 6.47,22 12,22C17.53,22 22,17.53 22,12C22,6.47 17.53,2 12,2M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,7L7,12H10V17H14V12H17L12,7Z"/></svg>
+                    BIO-CONSTRUTOS (Tyranids)
+                </h2>
+                <table class="weapon-table">
+                    <thead>
+                        <tr>
+                            <th>Bio-Arma</th><th>Alcance (cm)</th><th>S</th><th>AP</th><th>Dano</th><th>Especial</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Fleshborer</td><td>20 cm</td><td>4</td><td>-1</td><td>1</td><td>Bio-munição letal</td></tr>
+                        <tr><td>Deathspitter</td><td>60 cm</td><td>6</td><td>-3</td><td>D6</td><td>Explosão 5 cm</td></tr>
+                        <tr><td>Venom Cannon</td><td>100 cm</td><td>8</td><td>-4</td><td>D10</td><td>-1 p/ acertar</td></tr>
+                        <tr class="text-purple-300"><td>Scything Talons</td><td>Corpo a Corpo</td><td>+1</td><td>-1</td><td>1</td><td>Parry</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Necrons -->
+            <section class="faction-section p-4 border-l-4 border-l-green-900">
+                <div class="faction-icon">💀</div>
+                <h2 class="header-font text-2xl text-green-600 mb-4 flex items-center gap-2">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/></svg>
+                    TECNOLOGIA GAUSS (Necrons)
+                </h2>
+                <table class="weapon-table">
+                    <thead>
+                        <tr>
+                            <th>Arma</th><th>Alcance (cm)</th><th>S</th><th>AP</th><th>Dano</th><th>Especial</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Gauss Flayer</td><td>60 cm (+1 < 30)</td><td>4</td><td>-2</td><td>1</td><td>Gauss (6 p/ Pen)</td></tr>
+                        <tr><td>Staff of Light</td><td>30 cm</td><td>5</td><td>-2</td><td>1</td><td>Sust. Fire (1)</td></tr>
+                        <tr class="text-green-400"><td>REANIMATION</td><td colspan="5" class="text-center font-bold">Protocolo: 4+ para ressurgir no início do turno</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </div>
+
+        <!-- Gabaritos Visuais -->
+        <div class="mt-8 grid grid-cols-3 gap-4 text-center">
+            <div class="p-3 border border-gray-800 rounded">
+                <p class="text-[10px] text-gray-500 uppercase mb-1">Pequena Explosão</p>
+                <div class="w-10 h-10 border-2 border-orange-600 rounded-full mx-auto mb-1"></div>
+                <p class="text-xs font-bold">5 cm</p>
+            </div>
+            <div class="p-3 border border-gray-800 rounded">
+                <p class="text-[10px] text-gray-500 uppercase mb-1">Grande Explosão</p>
+                <div class="w-16 h-16 border-2 border-red-600 rounded-full mx-auto mb-1"></div>
+                <p class="text-xs font-bold">7.5 cm</p>
+            </div>
+            <div class="p-3 border border-gray-800 rounded">
+                <p class="text-[10px] text-gray-500 uppercase mb-1">Lança-Chamas</p>
+                <div class="w-10 h-20 border-2 border-yellow-600 mx-auto mb-1" style="clip-path: polygon(50% 100%, 0% 0%, 100% 0%);"></div>
+                <p class="text-xs font-bold">20 cm</p>
+            </div>
+        </div>
+
+        <footer class="mt-10 text-center text-[10px] text-gray-700 italic">
+            "Para que o inimigo seja medido, pesado e julgado insuficiente" • Departamento de Munições
+        </footer>
+
+    </div>
+
+</body>
+</html>
